@@ -45,9 +45,9 @@ export class CartPage {
         const row = this.productRow(productName);
         const cells = row.getByRole('cell');
         return {
-            quantity: await row.locator('input[name="quantity"]').inputValue(),
-            unitPrice: (await cells.nth(3).innerText()).trim(),
-            lineTotal: (await cells.nth(4).innerText()).trim(),
+            quantity: await row.getByRole('textbox').inputValue(),
+            unitPrice: (await cells.nth(4).innerText()).trim(),
+            lineTotal: (await cells.nth(5).innerText()).trim(),
         };
     }
 
@@ -58,7 +58,7 @@ export class CartPage {
     async getCartTotal(): Promise<string> {
         const totalRow = this.page
             .getByRole('row')
-            .filter({ has: this.page.getByText('Total', { exact: true }) });
+            .filter({ has: this.page.getByText('Total:', { exact: true }) });
         return (await totalRow.getByRole('cell').last().innerText()).trim();
     }
 

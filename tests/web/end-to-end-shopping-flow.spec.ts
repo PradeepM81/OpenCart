@@ -16,6 +16,7 @@ test('End-to-end shopping flow test @master @e2e @sanity @regression @web', asyn
     const firstName = RandomDataUtil.getFirstName();
     const lastName = RandomDataUtil.getLastName();
     const email = RandomDataUtil.getEmail().replace('@', `+${Date.now()}@`);
+    const telephone = RandomDataUtil.getPhoneNumber();
     const password = RandomDataUtil.getPassword(12);
     const { productName, productQuantity, totalPrice } = Helper.getProductDetails();
     const pageErrors: string[] = [];
@@ -28,7 +29,7 @@ test('End-to-end shopping flow test @master @e2e @sanity @regression @web', asyn
 
     await test.step('2-3) Register a new customer and verify success', async () => {
         await homePage.openRegistration();
-        await registerPage.register(firstName, lastName, email, password);
+        await registerPage.register(firstName, lastName, email, telephone, password);
         expect(await registerPage.isRegistrationSuccessful()).toBeTruthy();
         const account = await registerPage.continueToAccount();
         expect(await account.isAccountDashboardVisible()).toBeTruthy();

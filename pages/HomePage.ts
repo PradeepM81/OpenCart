@@ -13,9 +13,12 @@ export class HomePage {
         this.page = page;
 
         // Initialize locators with CSS selectors
-        this.accountMenu = page.getByRole('button', { name: 'My Account' });
+        const topNavigation = page.getByRole('navigation').first();
+        this.accountMenu = topNavigation.getByRole('button', { name: /My Account/ })
+            .or(topNavigation.getByRole('link', { name: /My Account/ }))
+            .first();
         this.searchBox = page.getByPlaceholder('Search', { exact: true });
-        this.shoppingCartLink = page.getByRole('link', { name: 'Shopping Cart', exact: true });
+        this.shoppingCartLink = topNavigation.getByRole('link', { name: /Shopping Cart/ });
         this.featuredHeading = page.getByRole('heading', { name: 'Featured', exact: true });
     }
 

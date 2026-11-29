@@ -13,7 +13,7 @@ export class ProductPage {
 
         // Initialize locators with CSS selectors
         this.quantityField = page.locator('#input-quantity');
-        this.addToCartButton = page.getByRole('button', { name: 'Add to Cart', exact: true });
+        this.addToCartButton = page.locator('#button-cart');
         this.addedToCartMessage = page.getByText('Success: You have added', { exact: false });
     }
 

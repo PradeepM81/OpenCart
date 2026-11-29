@@ -12,7 +12,7 @@ export class AccountPage {
         this.page = page;
 
         // Initialize locators with CSS selectors
-        this.accountHeading = page.getByRole('main').getByRole('heading', { name: 'My Account', exact: true });
+        this.accountHeading = page.getByRole('heading', { name: 'My Account', exact: true }).first();
         this.topNavigation = page.getByRole('navigation').first();
     }
 
@@ -30,7 +30,10 @@ export class AccountPage {
      * @returns Promise<LogoutPage> - Logout confirmation page object
      */
     async logout(): Promise<LogoutPage> {
-        await this.topNavigation.getByRole('button', { name: 'My Account' }).click();
+        const accountMenu = this.topNavigation.getByRole('button', { name: /My Account/ })
+            .or(this.topNavigation.getByRole('link', { name: /My Account/ }))
+            .first();
+        await accountMenu.click();
         await this.topNavigation.getByRole('link', { name: 'Logout', exact: true }).click();
         return new LogoutPage(this.page);
     }
